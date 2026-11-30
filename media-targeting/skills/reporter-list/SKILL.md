@@ -1,6 +1,7 @@
 ---
 name: reporter-list
 description: The one place the agency's reporter list (the media log) is read and written to. Finds where it lives (a Microsoft 365 workbook, a Google Sheet, a file in the gameplan root, or the suite's own list), reads it live and normalized with the parse-coverage line and its age, and writes approved new names and health-check findings to pending review (or, for the suite's own list, into the list), never into the agency's log. Called by build-target-list (read), curate-and-archive (write), and /media-list (both); not a user-facing entry point. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Reporter List

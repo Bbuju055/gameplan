@@ -1,6 +1,7 @@
 ---
 name: scenario-planning
 description: Wargame upcoming competitive events for a life-sciences client. For each catalyst, branch the plausible outcomes, define the client's message and media posture per branch, and produce holding language prepared in advance, drafts to adapt and approve, so the team can respond in hours instead of days. Use whenever the user asks to "wargame", "scenario plan", "prep messaging for", "what do we say if", or wants pre-planned responses to a competitor readout, approval, regulatory action, or data release. Also invoked as the final analytical step of the landscape-report skill, consuming the catalyst-timeline hand-off. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Scenario Planning
@@ -95,6 +96,8 @@ Five lines at most, each one or two plain sentences, no headings. The lines abov
 3. The messages that still need support: how many, and the first in its own words. Left out when there are none.
 4. "Saved: <Client> - Wargame - <D Mon YYYY>, in <Client>, Drafts."
 5. The one next step (Recording the run, below).
+
+A date that only its owner's own announcement gives (its source is `company-only`) is said as that company's in these lines: "Calderon says the FDA's target date is 16 March", never "the FDA has a firm 16 March date". The grade is not changed, and nothing is asked.
 
 ## Recording the run
 

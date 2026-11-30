@@ -1,7 +1,7 @@
 {
   "name": "media-targeting",
   "displayName": "Gameplan: Media lists and pitching",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "license": "MIT",
   "description": "Pitch the right reporters. Your client's media list is built during setup; when you have news, say \"pitch this for\" your client and paste the release. Two weeks later, see what it landed. Needs core.",
   "icon": "./logo.svg",

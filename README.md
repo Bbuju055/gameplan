@@ -40,8 +40,9 @@ Install core with any of the others. Every command can also be asked in plain wo
 
 ## Install
 
-In the Claude app: **Customize**, then **Plugins**, then **Add**, then **Add marketplace**, and enter
-`Bbuju055/gameplan`. Install core and the other four plugins it lists. On a Team or Enterprise
+In the Claude app: **Plugins** in the sidebar (under **Customize** in older versions), then **Add**,
+then **Add marketplace**, and enter `Bbuju055/gameplan`. Install **Gameplan: Core** and the other
+four plugins it lists. On a Team or Enterprise
 plan, an owner can do this for everyone under **Organization settings**, then **Plugins & skills**.
 If you were sent the plugin files instead, choose **Upload plugin** for each file. Then
 follow the [getting-started guide](core/GUIDE.md): say *set us up*, then *set up* and a client's
@@ -61,10 +62,8 @@ instead, load the plugins for a session with
 `claude --plugin-dir core --plugin-dir competitive-intel` (and the others), from a folder that will
 hold the firm's work. Claude Code adds what the app can't hold:
 
-- API keys in the environment: `NEWSDATA_API_KEY` (the news feed for briefs), `RADAR_API_BASE` and
-  `RADAR_API_TOKEN` (an optional monitoring service), `OPENAI_API_KEY` and `PERPLEXITY_API_KEY`
-  (ChatGPT and Perplexity in Narrative Pulse). All are optional; without them each run says what it
-  could not reach.
+- API keys in the environment: `OPENAI_API_KEY` and `PERPLEXITY_API_KEY` (ChatGPT and Perplexity
+  in Narrative Pulse). Both are optional; without them a run says what it could not reach.
 - Python 3 for the scripts.
 
 ## What's never stored here
@@ -72,7 +71,7 @@ hold the firm's work. Claude Code adds what the app can't hold:
 Client folders, the firm's filled settings and finished deliverables stay in the firm's own
 folder and are never part of this repository.
 
-## Known limits in 1.2.0
+## Known limits in 1.3.0
 
 - **The media list is thin on web search alone.** With no news feed or reporter database
   connected, most names rest on one article and few come with a way to reach them. The page says
@@ -87,10 +86,6 @@ folder and are never part of this repository.
 - **The suite keeps its records as files in your folder,** in one folder named `Gameplan memory - DO NOT DELETE`. It is everything Gameplan knows about your clients: back it up with the rest and never delete it. Each client's own folder is the one meant to be opened.
 - **In the Claude app, moving a folder from 1.0.0 or 1.1.0 leaves one old folder behind,
   empty.** Gameplan names it when the move is done; delete it yourself.
-- **Tried by hand in the Claude app:** installing from the plugin files, moving a folder from
-  1.1.0, setting the agency up and setting a client up. Everything after that (the daily brief,
-  pitch lists, wargames, timelines, clips and coverage reports) has been checked by automated
-  sessions only.
 
 ## Names in examples
 

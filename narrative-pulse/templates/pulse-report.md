@@ -31,8 +31,17 @@ total, the bar, whose two numbers are that count and that total. Never a percent
 added across engines; with one engine measured, one row and no label. Line is one sentence of
 meaning. With two or more engines the page itself adds a button for each engine, which dims the
 other engines' rows; nothing is filled in for that. ACCURACY's value counts what was wrong, out of
-date or unapproved, never the correct statements or a total checked. `{{*_TREND}}` is "baseline" or "no
-comparison yet": runs are not compared yet.
+date or unapproved, never the correct statements or a total checked. `{{*_TREND}}` is "baseline" on the first
+measurement; on a run read against an earlier one, that run's figure for the same engine with its
+date ("last time, 3 Nov 2026: named in 2 of 5"); otherwise "no approved run to compare with".
+
+Since last time (a run read against an earlier one): `{{SINCE_DATE}}` (that run's date),
+`{{SINCE_NEW}}`, `{{SINCE_STILL}}` and `{{SINCE_GONE}}` (counts of findings new, still there, and
+not found this time), and in the appendix `{{SINCE_ROWS}}`, one `<li>` per finding still there (with
+the decision it carries), then one per finding not found this time, then one per finding not asked
+this time. Both Since sections are removed when the run is not read against an earlier one. A
+finding still there that is among the three says so in `{{F_KIND}}` ("Out of date · still there
+since 3 Nov 2026").
 
 Findings: exactly three `<article class="finding">` blocks, in rank order (wrong, unapproved claim repeated, stale, absent, names, outlets, flags): `{{F_KIND}}` (Wrong / Unapproved claim repeated / Out of date / Absent / Name / Outlet / Flag), `{{F_QUOTE}}` (the engine's sentence, verbatim),
 `{{F_ENGINE}}`, `{{F_CHECK}}` (the client-folder line, in plain words), `{{F_MEANING}}` (one sentence).

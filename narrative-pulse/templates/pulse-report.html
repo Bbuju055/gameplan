@@ -108,7 +108,8 @@ footer{margin-top:40px;padding-top:10px;border-top:1px solid var(--rule);font-si
        t:   only when the line is one count out of a total: --n is the count, --of is the total. It draws the bar.
             Leave it out for a line in words, or one with several counts ("4 wrong and 1 out of date").
        NEVER a score out of 100, a grade, a percentage or an overall number.
-       {{*_TREND}} is "baseline" or "no comparison yet": runs are not compared yet. -->
+       {{*_TREND}} is "baseline" on the first measurement, or the last approved run's figure with its date
+       ("last time, 3 Nov 2026: named in 2 of 5"), or "no approved run to compare with". -->
   <div class="dims">
     <div class="dim"><div class="kicker">Presence</div><div class="val">{{PRESENCE_VALUE}}</div><div class="line">{{PRESENCE_LINE}}</div><div class="trend">{{PRESENCE_TREND}}</div></div>
     <div class="dim"><div class="kicker">Accuracy</div><div class="val">{{ACCURACY_VALUE}}</div><div class="line">{{ACCURACY_LINE}}</div><div class="trend">{{ACCURACY_TREND}}</div></div>
@@ -116,6 +117,12 @@ footer{margin-top:40px;padding-top:10px;border-top:1px solid var(--rule);font-si
     <div class="dim"><div class="kicker">Share of voice</div><div class="val">{{VOICE_VALUE}}</div><div class="line">{{VOICE_LINE}}</div><div class="trend">{{VOICE_TREND}}</div></div>
     <div class="dim"><div class="kicker">Citations</div><div class="val">{{CITATIONS_VALUE}}</div><div class="line">{{CITATIONS_LINE}}</div><div class="trend">{{CITATIONS_TREND}}</div></div>
   </div>
+</section>
+
+<!-- Only on a run read against an earlier one; remove this section otherwise. -->
+<section>
+  <h2>Since {{SINCE_DATE}}</h2>
+  <div class="next"><div class="date">{{SINCE_NEW}} new</div><div>{{SINCE_STILL}} still there · {{SINCE_GONE}} not found this time</div></div>
 </section>
 
 <section>
@@ -155,6 +162,12 @@ footer{margin-top:40px;padding-top:10px;border-top:1px solid var(--rule);font-si
 <section>
   <h2>Appendix · the words behind the findings</h2>
 {{EXCERPTS}}
+</section>
+
+<!-- Only on a run read against an earlier one; remove this section otherwise. -->
+<section>
+  <h2>Appendix · since last time</h2>
+  <ul class="fixes">{{SINCE_ROWS}}</ul>
 </section>
 
 <section>

@@ -1,6 +1,7 @@
 ---
 name: analyze-release
 description: Analyze a press release (or rough brief) into targeting segments (news type, angles, industries, geographic hooks, story types, key entities, timing pegs) and say them in one sentence; the build starts straight away, and the operator changes the segments by typing at any time. First stage of the /target chain. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Analyze Release

@@ -1,6 +1,7 @@
 ---
 name: pulse-run
 description: Orchestrate a Narrative Pulse run for a client. Load the client folder and the questions in use (built on the first run, with no confirmation step), ask each engine it can reach (Claude, plus OpenAI and Perplexity where available) under fixed conditions, score the answers against approved claims on five dimensions, stop once for the findings' approval (which also approves the report), render the report into the client's folder with its two hand-off blocks, and log the run. Use for "/pulse", "run the pulse for [client]", "what do the AI engines say about [client]", "take the baseline", and as the third step when the core plugin's suite router sets a client up. Not for changing the questions (question-set), and it does not decide what the client should say. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Pulse Run (Orchestrator)
@@ -39,8 +40,10 @@ engines, the review, the Pulse report, findings.
    client folder's starter competitor list and the report says the class is a starter set.
 4. Decide the run type. `--baseline`: two passes per question per engine asked automatically; scores become
    `narrative/baseline.md`; if `baseline.md` already exists, stop and ask, never overwrite. Standing
-   run: one pass; it is not compared with the baseline, say so once ("This run isn't compared with
-   the first one yet.").
+   run: one pass; it is read against the last approved run, the latest `narrative/runs/<date>/` whose
+   review is approved (the first measurement when no later run was). With no approved run to read
+   against, say so once ("There is no approved run to compare this one with yet.") and score it on
+   its own. Reading a run against the last one adds no question and no stop: the one approval covers it.
 5. Create `narrative/runs/<YYYY-MM-DD>/`. Today's folder already has a review → a new run, suffix
    `-2`. Today's folder has answers and no review → the run was interrupted: pick it up (engine-query
    says how); never start over.
@@ -63,8 +66,10 @@ engine's words next to the claims-file line.
 
 **The page first.** Before the review is shown, have pulse-render save the report as its copy for approval, in the client's `Drafts/` (its for-approval state). The review rests on that page: it holds every count read from `scores.md`, the same counts the approved report will show. On the page and in conversation, use the report's plain names: "by name", "drug class" and "upcoming events" for the families, "out of
 date" for stale, "the approved claims list" for the claims file; give a question in its own words,
-not its id. A standing run says nothing about how it compares with the baseline, even informally:
-that comparison is not measured in this version.
+not its id. A standing run is read against the last approved run, as answer-score's Step 6 marks it: each
+finding is new or still there, and what the last run found and this one did not is "not found this
+time", never "fixed" and never "improved": each question was asked once, and an engine does not
+answer the same way twice.
 
 The page holds:
 
@@ -84,13 +89,16 @@ The page holds:
   pursue.
 - The Fix at the source lines (pulse-render's rules), so the reviewer approves them with the
   findings; a disputed finding takes its line with it.
+- On a run read against an earlier one: the line of what changed (how many findings are new, still
+  there, and not found this time), each of the five dimensions with its figure from the last approved
+  run beside this run's, and in the appendix the findings still there and those not found this time.
 
 **Then the review, in conversation: what needs the reviewer's decision, and no more.** One message:
 
 1. The engines measured, in one line, with engine-query's paste-in line when ChatGPT or Perplexity was not reached. A partial first measurement says so before anything else: how many answers it rests on, of how many a full one holds, and that approving it makes it the starting point later runs are read against. The reviewer may approve it, or leave it unapproved and complete it later.
 2. One line of counts: the answers checked and the findings, as `scores.md` gives them, with accuracy and framing for each family (by name, drug class, upcoming events), which no line of the page gives.
-3. The findings that most need a decision, three at most, one line each: the engine, the question in its own words, the engine's quoted words and the verdict. Wrong answers first, then an unapproved claim an engine repeated, then an out-of-date one; an absence only when nothing else is left. A finding that carries a manipulation flag is always among them.
-4. One line for the rest: how many more findings, how many names the engines mentioned that are not in the tiered set and how many outlets, all on the page. Left out when there are none.
+3. The findings that most need a decision, three at most, one line each: the engine, the question in its own words, the engine's quoted words and the verdict. Wrong answers first, then an unapproved claim an engine repeated, then an out-of-date one; an absence only when nothing else is left. A finding that carries a manipulation flag is always among them. On a run read against an earlier one, new findings come before any that is still there.
+4. One line for the rest: how many more findings, how many names the engines mentioned that are not in the tiered set and how many outlets, all on the page. Left out when there are none. On a run read against an earlier one, the line also gives how many findings are still there, each with the decision it already has, and how many were not found this time.
 5. The page by its name and folder ("Open <Client> - <What Claude says | What AI engines say> - <D Mon YYYY>, in <Client>, Drafts."), then the one question.
 
 Nothing on the page is repeated in conversation unasked. Any finding is shown in full, with the client-folder line it was checked against, when the reviewer asks for it in their own words.
@@ -104,6 +112,9 @@ show both readings), add a note, or strike a question from this run with a reaso
   wrong is told why in one sentence.
 - A ⚠ claim an engine repeats stays ⚠ however the reviewer feels about it; substantiation happens
   in the client folder, not here.
+- A finding still there keeps the decision the last review gave it (accepted, left unverified, its
+  question struck): it is not put to the reviewer again, and this run's review file records it as
+  carried, with the date it was decided. The reviewer may reopen one by naming it.
 - Approval: by the approver (the client-folder contract's Who approves). Ask once: "Approve as <name>?" When they say approved, record the name and
   the date with the time read from the clock (`date +%H:%M`), never left off or estimated. Approval is blocked while any disputed finding is unresolved. A dispute and an approval in one message do not approve: show the re-check first, the engine's words beside the folder's, record nothing and build nothing, and ask "Approve as <name>?" again once the reviewer has answered. A finding is never restated as unverified before the reviewer has seen the re-check. A disputed finding is resolved when,
   after the re-check, the reviewer accepts it, or it is restated as unverified because it traces to

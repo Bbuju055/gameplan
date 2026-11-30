@@ -57,6 +57,7 @@ In the Claude app, the [getting-started guide](../core/GUIDE.md) says how.
 
 ## Changelog
 
+- **1.3.0**: a pitch list asks one question for all its thin groups.
 - **1.2.0**: a pitch list shows rank, reporter, outlet and angle, with the score and reasons in
   the spreadsheet; a client's media list has a group for reporters who wrote about the client and
   says so when nobody on the beat was found; an angle never links two approved claims; a contact

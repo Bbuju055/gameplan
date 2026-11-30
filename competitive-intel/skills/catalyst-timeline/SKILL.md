@@ -1,6 +1,7 @@
 ---
 name: catalyst-timeline
 description: Build a forward-looking timeline of news triggers across a competitive set, covering anticipated data readouts, PDUFA and regulatory decision dates, conference presentations, patent expiries, financing events, and inherited-risk events (competitor-owned readouts whose outcome determines how the client's own results will be read), with every date carrying an explicit confidence band. Use for a fresh timeline, such as "upcoming catalysts in this space", "news triggers", "refresh the timeline", or an event calendar for a space with no client folder (for a client that has a folder, "what's coming" is a read of its calendar, per core's routing). Also invoked by the landscape-report skill after the source sweeps, and consumed by scenario-planning. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Catalyst Timeline
@@ -13,7 +14,7 @@ So the organizing rule: every event carries a confidence grade, assigned at the 
 
 ## Confidence grades
 
-- **FIRM** — externally fixed date. PDUFA/regulatory decision dates, scheduled advisory committees, conference dates (though not what gets presented), patent expiries, announced earnings dates.
+- **FIRM** — externally fixed date. PDUFA/regulatory decision dates, scheduled advisory committees, conference dates (though not what gets presented), patent expiries, announced earnings dates. A meeting is FIRM only when its days are published by its organizer; one known only by month or season is ESTIMATED, its window the month, its basis saying "days not announced".
 - **GUIDED** — company has publicly committed to a window ("topline in Q3"). Real but slippable; note when the guidance was given and whether the company has slipped guidance before, which is checkable in BioCentury coverage and prior filings.
 - **ESTIMATED** — inferred, not stated. Derived from trial enrollment status + typical readout lag, conference abstract cycles, or historical company cadence. Always show the basis: "primary completion listed March 2026 + typical 3–5 month topline lag → estimated readout Jun–Aug 2026."
 - **SPECULATIVE** — plausible but unanchored. Partnering announcements, surprise filings. Include only when the *possibility* itself is worth planning for.
@@ -78,7 +79,7 @@ set no deadline.
 
 ## Output
 
-Run by itself, a timeline is a Word file and a few lines in chat, never the whole timeline as a reply. Every part below goes in the file, in this order, with nothing cut; a part with nothing in it is still there and says so. Called by the landscape run or feeding scenario-planning, nothing is saved here: the hand-off block below is the output.
+Run by itself, a timeline is a Word file and a few lines in chat, never the whole timeline as a reply. Every part below goes in the file, in this order, with nothing cut; a part with nothing in it is still there and says so. Called by the landscape run or feeding scenario-planning, nothing is saved here: the hand-off block below is the output. The horizon is 18 months, the landscape's, unless the person names one; it is never asked.
 
 ```
 ## Catalyst timeline: <space> — built <date>, horizon <e.g., 18 months>
@@ -129,6 +130,8 @@ Four lines at most, each one or two plain sentences, no headings. The lines abov
 3. One thing a reader must not miss: two events that collide, or a tier-1 competitor whose next date could not be found. Left out when there is neither.
 4. "Saved: <Client> - Catalyst timeline - <D Mon YYYY>, in <Client>, Drafts."
 
+A date that only its owner's own announcement gives (its source is `company-only`) is said as that company's in these lines: "Calderon says the FDA's target date is 16 March", never "the FDA has a firm 16 March date". The grade is not changed, and nothing is asked.
+
 Then, for a client with a folder, the dates to add and the one question (Recording the run, below).
 
 ## Hand-off block (when called by landscape-report or feeding scenario-planning)
@@ -155,7 +158,7 @@ and an absent field is indistinguishable from a dropped one.
 
 When the timeline is for a client with a folder, append a `triggers` row to its `runs.md`: the
 timeline, `draft`. Run directly rather than inside the landscape chain, the reply ends with the dated
-events the client's calendar lacks, among those the contract admits to it, one plain line each, and
+events the client's calendar lacks, among those the contract admits to it, one plain line each, a date only its owner announced said as that company's, and
 one question: "Add these dates to <client>'s calendar?" A yes writes them (the contract's Proposed
 updates), changes the row to `approved` and says in one line that they were added; any other answer writes
 nothing. With nothing to add, the question is not asked. The message that asks ends on that one question: the next step is given after the answer, never beside the question. Then, once the dates are answered or when there were none to add, ask the core plugin's suite router for the next step (its close-of-run surface) and give it in one line.

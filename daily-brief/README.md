@@ -17,7 +17,7 @@ catalysts, wargames), this one owns the daily editorial product.
 
 | Command | What it runs |
 |---|---|
-| **`/brief <client> [date] [--draft-only \| --alert]`** | **The master entry point.** Profile + monitoring load (set up from a sample brief the first time) → gather → curate → one approval → Word deliverable → decisions log. `--draft-only` is the scheduled-morning mode (stops with the draft saved); `--alert` is the off-cycle radar-alert path (checks for wargamed holding language first) |
+| **`/brief <client> [date] [--draft-only \| --alert]`** | **The master entry point.** Profile + monitoring load (set up from a sample brief the first time) → gather → curate → one approval → Word deliverable → decisions log. `--draft-only` is the scheduled-morning mode (stops with the draft saved); `--alert` is the off-cycle alert path (checks for wargamed holding language first) |
 | `/clips <client or keywords> <period>` | The coverage report: feed + web + an attached monitoring export → verified clips with messages carried, firm-driven or organic, tone → one approval → Word report + clips spreadsheet |
 
 ## Skills and chain
@@ -27,7 +27,7 @@ catalysts, wargames), this one owns the daily editorial product.
  └─ brief-run (orchestrator)
      ├─ (core contract)          resolve the client folder per core's client-folder-contract
      ├─ monitoring-config        set up from a sample brief (one question); edits by typing
-     ├─ signal-gather            radar handoff + feed + registry + web; cluster; tier
+     ├─ signal-gather            registry + web; cluster; tier
      ├─ story-curate             score, categorize, summarize, Signal lines; ends at the gate
      │   ── THE ONE APPROVAL ──  under the setup name; ⚠ flags accepted in the same answer; decisions.md
      ├─ brief-render             the Word deliverable; refuses without an approval record
@@ -58,17 +58,9 @@ logs; deletions archive.
 
 ## Sources
 
-**Web search is the only hard requirement.** Radar, an optional external monitoring service
-with a read-only handoff API (`RADAR_API_BASE` + `RADAR_API_TOKEN`,
-consuming the `RadarToQcHandoffV1` manifest at `/api/reports/qc-handoff`) and the Newsdata feed
-(`NEWSDATA_API_KEY`) are first-class when configured and degrade to named gaps when not;
-signal-gather's preflight probes rather than assumes, and web-mediated fallback never claims
-feed-grade completeness. ClinicalTrials.gov via session tools. Machine-readable:
+**Web search is the only requirement.** Each run says what it could not reach.
+ClinicalTrials.gov via session tools. Machine-readable:
 `.claude-plugin/source-dependencies.json`.
-
-Radar boundary honored: radar's facts are consumed read-only; all prose is written on this
-side, from the client folder's approved claims and constraints. (Radar's contract carries a
-negative-capability attestation for exactly this split.)
 
 ## Scheduling
 
@@ -86,6 +78,7 @@ In the Claude app, the [getting-started guide](../core/GUIDE.md) says how.
 
 ## Changelog
 
+- **1.3.0**: an "also seen" story stays out of the Word brief unless promoted.
 - **1.2.0**: a story in the review is four lines with its link on the headline; briefs are saved
   in the client's own folder.
 - **1.1.0**: setup from a sample brief with defaults; one approval under the setup name; the Word
@@ -98,8 +91,6 @@ In the Claude app, the [getting-started guide](../core/GUIDE.md) says how.
 - **Owned social is not wired.** Owned-social rows in an imported workbook become visible
   phase-2 notes, never dropped. Wiring it is a small fetch script once the account team wants owned-social
   echo in the brief.
-- **Radar coverage requires the client to be a radar brand.** signal-gather names the gap and
-  the operator action when not; it cannot add brands to radar itself.
 - **No .docx binary template registered yet.** brief-render builds from the shipped structure
   spec (`templates/daily-brief.md`); registering a firm .docx template in the gameplan
   root will standardize typography beyond what element-by-element building guarantees.

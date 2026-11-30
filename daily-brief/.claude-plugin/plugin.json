@@ -1,7 +1,7 @@
 {
   "name": "daily-brief",
   "displayName": "Gameplan: Daily brief",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "license": "MIT",
   "description": "Your client's news every morning, explained and ready to send as a Word file, plus coverage reports. Set up as part of \"set up\" and your client's name; then ask what's due each morning. Needs core.",
   "icon": "./logo.svg",

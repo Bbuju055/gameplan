@@ -40,7 +40,7 @@ smarter about what you want).
 
 ## When news breaks mid-day
 
-If radar (an optional external monitoring service) raises an alert, say a competitor drops topline data, you
+When something breaks off-cycle, say a competitor drops topline data, you
 can be sent an off-cycle addendum draft. If a landscape report already covers that event, the
 holding statement drafted in it appears right next to the draft, so you are choosing and approving
 words, not writing them from scratch, in the worst hour to be writing from scratch.
@@ -51,7 +51,7 @@ words, not writing them from scratch, in the worst hour to be writing from scrat
 |---|---|
 | Today's brief for a client | `/brief Acme` |
 | A specific day or range | `/brief Acme 2026-08-22` |
-| React to a radar alert | `/brief Acme --alert` |
+| React to breaking news | `/brief Acme --alert` |
 | The coverage report for a month or quarter | `/clips Acme September` (attach your monitoring export if you have one) |
 | Change what it watches, sources, schedule | just ask: "also watch Brantley Bio for Acme", "stop showing me Fierce", "no brief on Fridays" |
 | The monthly "make it smarter" pass | nothing to type: it is suggested each month as one short list with one yes, or say "tune Acme's brief" |
@@ -80,11 +80,7 @@ words, not writing them from scratch, in the worst hour to be writing from scrat
 - **Prereq**: the client has a client folder under the gameplan root (built when the client is
   set up). Monitoring files live inside it; the plugin ships no
   client data.
-- **Sources**: in the Claude app the brief gathers from web search and says so; it has nowhere
-  to keep a key. In Claude Code, two optional sources can be added through environment variables:
-  `NEWSDATA_API_KEY` (the paid news feed, which makes coverage complete rather than best-effort)
-  and `RADAR_API_BASE` + `RADAR_API_TOKEN` (radar's read-only handoff API, for scored mentions and
-  alerts; the client must exist as a brand in radar). Without them, each run names what it missed.
+- **Sources**: the brief gathers from web search and says so; each run names what it missed.
 - **Scheduling**: none needed. Each morning, open the project and ask what's due: on a publication
   day it offers each client's brief that hasn't started. For someone who asks for it, the suite's
   optional morning check runs every day (set, when it is created, to the time you name, or 30 minutes

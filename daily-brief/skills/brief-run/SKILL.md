@@ -1,6 +1,7 @@
 ---
 name: brief-run
 description: Orchestrate the full daily media brief for a client. Load the client folder and monitoring config, gather scored signal (radar, news feed, registries, web), curate a categorized draft with Signal lines, stop at the one approval, render the Word deliverable, and log every decision. Use for "the daily brief", "today's media report", "run the brief for [client]", /brief, or a scheduled run; also owns the off-cycle alert path. Not for one-off background lookups (competitive-intel source-sweep) or config changes (monitoring-config). Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Brief Run (Orchestrator)

@@ -1,6 +1,7 @@
 ---
 name: org-config
 description: The suite's org config, the one file that says who the agency is (name, brand, confidential footer, the approver's name, and media-targeting's media log, pending-review workbook, digest inbox, and archive). Where the file lives, how it is resolved, and the TODO(org) rule every skill follows for an unfilled value. Loaded by other skills before they read any org value; not a user-facing entry point.
+user-invocable: false
 ---
 
 # Org config

@@ -1,6 +1,7 @@
 ---
 name: client-folder-contract
 description: The shared client-folder contract for the whole suite. It covers how a client folder is found, the fixed file set, the provenance line every fact carries, the review-status and placeholder rules, the proposed-updates flow, the runs record, and the PROFILE block a loader emits. Loaded by other skills (client-profile, client-onboard, brief-run, pulse-run) before they read or write a client folder; not a user-facing entry point. Part one is structure and holds for any industry; part two is the field semantics the suite ships with today (life sciences).
+user-invocable: false
 ---
 
 # Client-folder contract
@@ -162,6 +163,13 @@ levels: **primary** (the record itself), **analysis** (editorial or peer-reviewe
 **company-only** (the client's own releases or website, which proves they said it and nothing
 more). Part two says what each level means in the industry the suite ships with. In a table
 cell, the three parts are separated by commas, never by "|", which splits the row.
+
+**A line with more than one source carries the tier of its weakest one.** A line that names a
+filing and a news article is `analysis`, never `primary`: the tier says how far the whole line
+can be relied on (weakest last: primary, analysis, company-only). A number or a mechanism that
+only a source below `primary` gives is written as reported by that source, in the line itself
+("raised $40M, reported by <outlet>"), and those words carry into anything built from the line:
+it is never written clean beside a filing it did not come from.
 
 ### Words
 
@@ -575,11 +583,14 @@ it received ...").
 readable list, grouped by verdict, and approved in one answer; each approved row's column reads `approved by <name>, <date>`. Later, when
 someone accepts a ⚠ claim while approving any output (a brief, a landscape, a coverage report),
 that acceptance is written back to this column the same way, `accepted by <name>, <date>`, so no
-later output asks about that claim again. When someone refuses a ⚠ claim at an approval instead, the column reads `declined by <name>, <date>`: the claim keeps its ⚠, later outputs cut or qualify it the same way, and no later output asks about it again. Nothing else is written in the column. A ⚠ stays visible in the claims ledger and in the
+later output asks about that claim again. When someone refuses a ⚠ claim at an approval instead, the column reads `declined by <name>, <date>`: the claim keeps its ⚠, later outputs cut or qualify it the same way, and no later output asks about it again. A ⚠ stays visible in the claims ledger and in the
 agency's own records of a run (a decisions log, a landscape's method section); the daily brief a
 client receives never lists which claims were accepted. What goes away is the repeated question.
 A ✗ do-not-use claim is never approved or accepted, at onboarding or with any output: a line
-that needs it is cut.
+that needs it is cut. When a later check turns a claim that was approved or accepted into
+✗ do-not-use, the same write replaces its approval with `withdrawn <date>: do not use`, and
+the message that reports the change says so: a row never reads approved beside a ✗. Nothing
+else is written in the column.
 
 ### `competitors.md`
 

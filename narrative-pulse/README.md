@@ -14,7 +14,7 @@ once a question set is in its client folder; the first run writes it, with no co
 |---|---|---|
 | `/pulse <client>`, first time | Builds the question set from the client folder, the latest landscape run and the client's own questions, writes `narrative/`, then runs the baseline (two passes per engine) | Once: approving the findings, which also approves the report |
 | `/pulse <client> --baseline` | First measurement: two passes per engine, becomes the baseline | Once: approving the findings |
-| `/pulse <client>` | Standing run (scored on its own; not yet compared with the first run) | Once: approving the findings |
+| `/pulse <client>` | Standing run, read against the last approved run: what is new, what is still there, what was not found this time | Once: approving the findings |
 | "add a question …", "drop the one about …" | Changes the question set from the next run | No |
 
 ## Skills and chain
@@ -65,6 +65,7 @@ In the Claude app, the [getting-started guide](../core/GUIDE.md) says how.
 
 ## Changelog
 
+- **1.3.0**: a later run shows what changed since the last approved one.
 - **1.2.0**: the review saves its page first and shows only what needs a decision; a first
   measurement cut short is scored on what was recorded and says it is partial.
 - **1.1.0**: no setup question and no question confirmation; one approval that also approves the
@@ -74,8 +75,8 @@ In the Claude app, the [getting-started guide](../core/GUIDE.md) says how.
 
 ## Known limitations
 
-- No comparison yet: a later run is scored on its own and is not compared with the first one;
-  the report's trend line reads "no comparison yet".
+- A later run asks each question once, so a finding "not found this time" may come back: the
+  comparison with the last approved run never calls anything fixed.
 - The OpenAI and Perplexity request shapes follow their 2026 APIs as documented at build time; a
   model or endpoint change surfaces as an unavailable engine in the ledger, never as a silent gap.
 - Claude's answers come from a subagent in the operator's own session; the model string is the

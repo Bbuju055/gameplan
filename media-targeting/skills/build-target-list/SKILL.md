@@ -1,6 +1,7 @@
 ---
 name: build-target-list
 description: Read the agency's media log live (through reporter-list), filter candidates per segment, score them on weighted dimensions (deterministic arithmetic via scoring.py), dedupe across segments, and run the mandatory pitch-history check. Second stage of the /target chain; fires automatically after analyze-release. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Build Target List

@@ -1,6 +1,7 @@
 ---
 name: client-onboard
 description: Build a new client folder from scratch. Auto-derive everything public sources can establish (filings, trial registry, literature, newsroom/voice), get the claims approved in one answer (which approves the folder; the agency is never interviewed), and write the standardized client folder with every fact source-and-tier tagged. The first step of setting a client up, run by the core plugin's suite router for "set up [client]", "onboard [client]", "new client", "we just signed X"; asked for directly, hand it to that set-up job, which runs this step first. Also usable on a prospect before a pitch, where the client folder build doubles as a first-pass brief. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Client Onboard (Client folder Builder)

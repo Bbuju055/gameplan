@@ -1,7 +1,9 @@
 # Patterns are anchored to the repo root (leading /) so plugin folders with the same
 # names (each plugin ships templates/ and README.md) stay tracked.
 
-# Client confidentiality: never tracked, in any repo, ever.
+# Client confidentiality: never tracked, in any repo, ever. The first line is where Gameplan
+# keeps its records since 1.2.0; the next two are where 1.0.0 and 1.1.0 kept them.
+/Gameplan memory - DO NOT DELETE/
 /clients/
 /deliverables/
 

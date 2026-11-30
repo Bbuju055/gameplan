@@ -1,6 +1,7 @@
 ---
 name: competitor-discovery
 description: Systematically discover competitors to a life-sciences client, including players the client does not know about, by triangulating ClinicalTrials.gov, BioCentury, PubMed authorship, SEC filings, and web sources, then tiering them by competitive proximity. Use for "who else is working on X", "who else is in this space", "who are the competitors to X", "are we missing anyone", "map the field", or any request whose deliverable is the competitor SET. Not for the full chained product (landscape-report via /landscape) or background on one known entity (source-sweep); see ROUTING.md. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Competitor Discovery
@@ -56,6 +57,8 @@ Sort everything found into three tiers. Tiering is a judgment call — make the 
 - **Tier 3 — Horizon.** Preclinical, platform, or big-pharma internal programs that could enter within the planning window. Cheap to track, expensive to be surprised by.
 
 A program that would be Tier 1 but whose mechanism is not disclosed is Tier 2, with "mechanism not disclosed" in its line: Tier 1's mechanism test cannot be met on a guess, or on one commentator's word. It moves when the company or a primary source names the mechanism. It never lifts a program up: a Tier 3 program whose mechanism is not disclosed stays Tier 3, with the same words in its line.
+
+A competitor's line that rests on more than one source carries the authority tier of its weakest one: a registry record and a newsletter together are not `primary`. A figure or a mechanism that only a source below primary gives is written "reported by <outlet>" in the line, never stated as if the filing or the registry gave it (the core plugin's client-folder contract, Provenance).
 
 Big pharma needs special handling: a program that is a rounding error inside a big pharma company can still dominate a news cycle in the client's space. Tier by the *program's* competitive weight, not the company's size. A program its company names among its top pipeline priorities competes for the same news cycles and investors whatever its phase, so it meets Tier 1's stage test: when the indication and the mechanism fit, it is Tier 1, with that program-level reasoning stated. Asked about one program, the line that gives the tier names that program, not its company alone.
 

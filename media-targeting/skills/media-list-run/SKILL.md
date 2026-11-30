@@ -1,6 +1,7 @@
 ---
 name: media-list-run
 description: Build or refresh a beat media list for a client or a topic, from scratch. Find the reporters covering it from the last 90 days of bylines (six months when that is thin), those who wrote about it once marked as such, compare them with the agency's reporter list, health-check the names already on that beat (moved, left the beat, left journalism), review on a rendered page, and add what the operator approves. Use for /media-list, "build a media list for [client or topic]", "who covers [beat]", "is our list for [beat] still current", or when the suite router's media-list suggestion is accepted. "Continue setting up [client]" or "set up [client]" goes to core's suite-router set-up job, even with details for the media list, and that job runs this skill as its last step. Not for a pitch list for one release (/target). Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Media List Run

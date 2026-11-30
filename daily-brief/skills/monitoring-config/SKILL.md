@@ -1,6 +1,7 @@
 ---
 name: monitoring-config
 description: Create or edit a client's daily-brief monitoring files (queries.md, sources.md, cadence.md) in their client folder. A new setup is built from the client folder and saved with defaults and no question, and what is watched is said in one line; changes are made by typing ("stop showing me X", "also watch Y", "no brief on Fridays"), and an existing query spreadsheet imports losslessly. Use when /brief finds no monitoring set up, as the fourth step when the core plugin's suite router sets a client up, or for "add a query", "downgrade that source", "change the schedule". Configuration only; it never runs a brief. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Monitoring Config

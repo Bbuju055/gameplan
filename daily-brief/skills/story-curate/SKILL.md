@@ -1,6 +1,7 @@
 ---
 name: story-curate
 description: Turn a GATHER block into the ranked, categorized draft brief. Score stories by query priority and source tier, group into the client's section order, write a one-to-two sentence summary and a client-specific Signal line per story from the client folder, and tag everything that needs the reviewer's eye. Use as Stage 2 of brief-run only; it consumes signal-gather's contract and the loaded client folder, and ends at the review gate. Never runs on unclustered raw feed items and never publishes anything itself. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Story Curate (Editor's First Pass)
@@ -19,6 +20,8 @@ decides. This skill drafts; the human at the gate edits and owns.
   one-line-each "also seen" list at the bottom of the draft — visible, promotable at the gate,
   never silently discarded. If the draft body would exceed 15 stories, say so and show the
   cut line rather than deciding alone; a heavy news day is a judgment call, not a truncation.
+  The "also seen" list is the reviewer's: a story on it reaches the Word file only when the reviewer
+  promotes it into a category, and it is never counted as included before that.
 - The score orders stories inside a category; it never overrides the reviewer.
 
 ## Categories

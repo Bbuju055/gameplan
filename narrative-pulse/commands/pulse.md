@@ -19,13 +19,13 @@ If a person started this run (not `--scheduled` or `--draft-only`) and the memor
    own questions (`own-terms.md`), written as in use, with no confirmation step. Create
    `narrative/` in the client folder from the templates: `question-set.md`, `engines.md`, and an
    empty `decisions.md`. Then run the chain below as the baseline (`--baseline`): the first
-   measurement, kept so later runs can be compared with it once comparison exists.
+   measurement, kept so later runs can be read against it.
 2. **Chain.** Load this plugin's `pulse-run` skill by name (the Skill tool, never its file) and run it end to end.
    `--baseline` (and every first run) means the first measurement: every question is asked
    exactly twice per engine asked automatically (two passes, never one, never three) to estimate
    noise, the scores are saved as the baseline, and there is no comparison. Without
-   `--baseline`, the run is scored on its own and is not compared with the baseline; say so once,
-   in plain words ("This run isn't compared with the first one yet."), never as a version number.
+   `--baseline`, the run is read against the last approved run: what is new, what is still there,
+   and what was not found this time. Nothing is asked for it.
 3. **One stop: approving the findings.** The page is saved for approval first, in the client's `Drafts/`, and the review shows only what needs a decision. No approved report is made without the approval recorded in the
    run's review file, under the approver name (the client-folder contract's Who approves). That
    one approval also approves the report; nothing asks again. A disputed finding is called

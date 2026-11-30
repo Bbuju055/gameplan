@@ -1,6 +1,7 @@
 ---
 name: curate-and-archive
 description: Own the conversation from results-on-screen until "finalize", from plain-English list editing to one save to the campaign archive in the project's folder with approved discoveries saved where the agency's list keeps new names (through reporter-list). Fourth stage of the /target chain. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Curate and Archive

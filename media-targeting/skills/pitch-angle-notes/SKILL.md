@@ -1,6 +1,7 @@
 ---
 name: pitch-angle-notes
 description: Per-reporter personalization research cards for the top targets, showing which angle to lead with and which to avoid, from each reporter's recent bylines, every claim linked. Runs automatically in the /target chain for the top reporters of each group (their angle goes on the list), or by name ("give me angle notes", "how should I pitch these people"). Research, never outreach. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Pitch Angle Notes

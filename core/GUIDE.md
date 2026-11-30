@@ -18,7 +18,8 @@ made up. Use your own clients' names.
 
 - A **plugin** is an add-on for the Claude app. Gameplan is five of them.
 - A **connector** links Claude to another service, such as Microsoft 365 or a clinical-trials
-  database. You add one under **Customize**, then **Connectors**, and sign in if it asks.
+  database. You add one under **Plugins**, then **Connectors** (under **Customize** in older
+  versions), and sign in if it asks.
 
 ## How it works: one loop
 
@@ -58,10 +59,10 @@ usage than a quick question.
 
 ## Install (about five minutes)
 
-1. In the Claude app, open **Customize** (in the left sidebar), then **Plugins**. If your sidebar
-   shows **Plugins** itself, open that.
+1. In the Claude app, open **Plugins** in the left sidebar. In older versions of the app it is
+   under **Customize**.
 2. Click **Add**, then **Add marketplace**, and type `Bbuju055/gameplan`.
-3. Install core, then the other four plugins it lists.
+3. Install **Gameplan: Core**, then the other four plugins it lists.
 
 On a Team or Enterprise plan, an owner can install Gameplan for everyone instead, under
 **Organization settings**, then **Plugins & skills**.
@@ -225,7 +226,7 @@ You can also ask *what can Gameplan do?* or *which commands are there?* at any t
 - **Your own search terms.** Say *also watch "borrowed immunity" for Veltrix* (or *also look at*
   a company) and every search for that client includes it from then on.
 - **Services you already use.** If a news-monitoring or journalist database service is connected
-  in Claude (under Customize, then Connectors), Gameplan uses it and says so.
+  in Claude (under Plugins, then Connectors), Gameplan uses it and says so.
 - **The app must be open.** Gameplan can only reach your folder while the desktop app is running.
 - **An automatic morning check is optional.** Asking what's due each morning is the routine and
   needs no setup. If you'd like drafts started before you arrive, say yes when it is offered at the end of

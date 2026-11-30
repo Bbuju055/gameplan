@@ -1,6 +1,7 @@
 ---
 name: question-set
 description: 'Build a client''s Narrative Pulse question set, usually 12 to 20 questions a real buyer would type (fewer when the calendar holds no confirmed or guided event), in three families (direct, class, catalyst), drawn only from the client folder, the latest landscape run and the client''s own questions, written straight into use with no confirmation step (they are listed in every report), and change it later when the user asks ("add a question …", "drop the one about …"). Used by /pulse on its first run, and for "what questions do we ask the engines". Judgment-free by design: it assembles from files; it does not invent facts or decide what matters. Cross-plugin requests route through core''s suite-router.'
+user-invocable: false
 ---
 
 # Question Set (Builder)

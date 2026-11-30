@@ -1,6 +1,7 @@
 ---
 name: discover-reporters
 description: Two-pass discovery after scoring. Pass A finds reporters actively WRITING about this story who aren't in the media log (max 2–3, receipts required); Pass B finds reporters ASKING for sources right now via the subscribed digest inbox and the open web. Third stage of the /target chain; fires automatically after build-target-list. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Discover Reporters

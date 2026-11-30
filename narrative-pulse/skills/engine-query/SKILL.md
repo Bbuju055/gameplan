@@ -1,6 +1,7 @@
 ---
 name: engine-query
 description: 'Ask a client''s confirmed Narrative Pulse questions of each configured AI engine (Claude via a fresh subagent; OpenAI and Perplexity via the plugin''s script where they can be reached) under fixed conditions, after probing which engines are actually reachable, and record every answer verbatim with its citations. Use as Stage 1 of pulse-run, or directly for "just pull the raw engine answers for [client]". Retrieval only: no scoring, no judgment, no paraphrase. Cross-plugin requests route through core''s suite-router.'
+user-invocable: false
 ---
 
 # Engine Query (Collector)

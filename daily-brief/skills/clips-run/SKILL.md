@@ -1,6 +1,7 @@
 ---
 name: clips-run
 description: The coverage report for a client or a set of keywords over a period. Find the coverage (news feed, web, and the agency's own monitoring export if it has one), verify each clip, mark which approved messages it carries and whether the agency drove it, stop at the one approval, then render the Word coverage report and the clips as a spreadsheet beside it. Use for /clips, "what coverage did we get for [client] in [month]", "pull the clips for Q3", or when the suite router's clips suggestion is accepted. Not for today's news (brief-run) or for what one campaign landed (media-targeting's /outcomes). Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Clips Run

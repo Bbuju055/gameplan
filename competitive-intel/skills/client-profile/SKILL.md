@@ -1,6 +1,7 @@
 ---
 name: client-profile
 description: Load a client's folder (positioning, approved claims, voice, constraints, competitors, relationships) at the start of any client work so the chain runs on canonical client knowledge instead of interrogating the user. Use whenever a named client of the agency is the subject of competitive-intel, comms-planning, or drafting work, fired as Stage 0 of a landscape run, and directly for "load the [client] profile" or "what do we have on our client X". No client folder → offers the suite router's set-up job rather than guessing. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Client Profile (Loader)

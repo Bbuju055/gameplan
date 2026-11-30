@@ -1,6 +1,7 @@
 ---
 name: suite-router
 description: The Gameplan suite's front door for the agency's client work, and its sense of what comes next. Use when a request about the agency's clients could go to more than one plugin, when the user names a client of the agency without a task, when they ask what is due or next for their clients ("what's due for our clients", "where are we with" a named client), when someone asks what Gameplan can do, how to start, or which commands there are, and at the close of any suite run to name the one next step. Also sets a client up across every plugin with two stops ("set up [client]", "onboard [client]", /gameplan [client], "continue setting up [client]") and keeps each client's status page. Not for personal plans or someone's own to-do list. Routes plain language to the right plugin (core's ROUTING.md), works out each client's next actions from its calendar, activity log, and runs record (core's rules/next-actions.md), offers at most three with one recommended default each, and remembers every no. Also invoked by /today.
+user-invocable: false
 ---
 
 # Suite router

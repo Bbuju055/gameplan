@@ -1,6 +1,7 @@
 ---
 name: office-files
 description: How the Gameplan suite makes every Word or PowerPoint file and CSV it hands over, and reads an agency's .xlsx, with the gameplan-render command, its steps and the content shapes. Use when a Gameplan skill builds, fills, checks or reads one of these files for the agency's work; not for a person's own documents.
+user-invocable: false
 ---
 
 # Office files: one way to make them

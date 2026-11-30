@@ -21,7 +21,7 @@ and point here.
   what is being looked at or done next is fine: "the client's folder", "your media list", "the
   calendar", "Now the client's files.". The next two points are the only exceptions.
 - **What a person must act on is named.** A command they can type ("/target"), a menu path in
-  the app ("Customize, then Connectors"), a connector or plugin they need to add ("That needs
+  the app ("Plugins, then Connectors"), a connector or plugin they need to add ("That needs
   the media-targeting plugin, which isn't installed here"), and the AI engines and public
   sources a result is about (Claude, ChatGPT, SEC filings, PubMed). Nothing else from the list
   above.

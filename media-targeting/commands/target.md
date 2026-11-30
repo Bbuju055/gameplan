@@ -1,6 +1,6 @@
 ---
 description: Turn a press release into a scored, history-checked, discovery-enriched pitch list from the agency's media log, each reporter with the angle to lead with, ending in a spreadsheet. One stop, "use this list".
-argument-hint: [client name, then paste the press release or attach the file; or leave empty]
+argument-hint: "[client name, then paste the press release or attach the file; or leave empty]"
 ---
 
 Run the media-targeting chain for: $ARGUMENTS
@@ -21,6 +21,6 @@ Then run the chain in order, each skill, loaded by name, governing its stage:
 6. This plugin's `export-list` skill (loaded by name) — automatic after a successful save; it names the spreadsheet and its folder.
 7. Close: ask the core plugin's suite router for the next step (its close-of-run surface), with
    this run's scored count per segment, so a thin segment can turn into a media-list suggestion
-   (its rule R2).
+   (its rule R2): one question for all the thin segments together, never one each.
 
 The operator is non-technical. They never see JSON, file paths, or skill names — plain English throughout.

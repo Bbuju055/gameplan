@@ -1,6 +1,7 @@
 ---
 name: campaign-history
 description: Answer archive questions in plain English at any time, such as who we've pitched, when, for whom, hit rates by reporter/outlet/segment/client, how discovered reporters perform vs. log reporters. Fires whenever the operator asks an archive-shaped question. Prose and tables, never file names or commands. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Campaign History

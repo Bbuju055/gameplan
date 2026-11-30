@@ -48,6 +48,8 @@ In the Claude app, the [getting-started guide](GUIDE.md) says how.
 
 ## Changelog
 
+- **1.3.0**: the "/" list in the Claude app shows commands only; a claim that turns do-not-use loses
+  its approval.
 - **1.2.0**: the suite's records live in one folder, `Gameplan memory - DO NOT DELETE`, and each
   client has a folder of its own with approved files at the top and drafts in `Drafts`; a folder
   from 1.0.0 or 1.1.0 is moved on one yes; after an approval the reply says the updates were made

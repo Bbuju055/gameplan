@@ -1,6 +1,7 @@
 ---
 name: signal-gather
 description: Pull the day's raw signal for a client from every configured source (the radar handoff of scored mentions and alerts, the Newsdata feed run against the client's saved queries, ClinicalTrials.gov changes, and a web sweep), then cluster near-duplicates to one canonical story each and tag every item with its source tier. Use as Stage 1 of brief-run, or directly when the user asks "what came in overnight for [client]" without wanting the curated brief. Retrieval and clustering only. No relevance judgment, no Signal lines; that is story-curate's job. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Signal Gather (Collector)
@@ -45,7 +46,7 @@ from the radar, no Newsdata key); what the user hears is one plain sentence per 
 (the core plugin's `rules/sources.md`, When a source is missing). Newsdata missing → "The news feed isn't available here, so today's brief comes from
 web search." Radar missing → "Scored mentions and alerts aren't available here." (In the Claude app neither can run: there is nowhere to keep a key and scripts cannot
 reach the internet. Say nothing more about them there.) No trial-registry tools → "I couldn't check
-the trial registry directly. Adding the free Clinical Trials connector (Customize, then Connectors)
+the trial registry directly. Adding the free Clinical Trials connector (Plugins, then Connectors)
 fixes that." Each gap is said once per brief.
 
 **A gap in the brief.** The brief itself (the draft's `gaps`, the decisions log's Gaps acknowledged

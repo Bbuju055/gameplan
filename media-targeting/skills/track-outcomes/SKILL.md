@@ -1,6 +1,7 @@
 ---
 name: track-outcomes
 description: The loop-closer. Run via /outcomes 1–2 weeks after a campaign. Web-search each targeted reporter for published coverage, confirm findings with the operator, record human-verified results in the campaign archive, and produce the client-ready coverage report. Every run feeds the track-record scoring dimension and makes the next /target smarter. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Track Outcomes

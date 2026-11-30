@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "core",
-      "displayName": "Gameplan",
+      "displayName": "Gameplan: Core",
       "description": "Start here. Say \"set us up\", then \"set up\" and your client's name: Gameplan sets the client up across every plugin on one go-ahead and keeps a page of where things stand. Each morning, ask what's due.",
       "source": "./core",
       "category": "Communications and PR",

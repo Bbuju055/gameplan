@@ -1,6 +1,7 @@
 ---
 name: brief-tune
 description: The monthly learning pass over a client's decisions logs. Mine the reviewer's keep/drop/edit decisions and reasons for patterns, then propose specific query and source-tier adjustments as changes the person says yes or no to. Use monthly per client, when the user says "tune the brief", "why do we keep dropping X", or accepts the suite router's monthly suggestion. It applies only the changes the person says yes to, and never claims a pattern thinner than its evidence. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Brief Tune (The Learning Loop)

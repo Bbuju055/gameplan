@@ -1,6 +1,7 @@
 ---
 name: source-sweep
 description: Run a coordinated multi-source sweep across EDGAR/SEC filings, ClinicalTrials.gov, PubMed, BioCentury (when available), and the web to answer one biopharma question, with source-authority weighting and divergence flagged rather than smoothed over. Use for background, state-of-play, or verification on a life-sciences company, drug, target, trial, or readout, "what do we know about X", "catch me up on X", "can we say this", "is this defensible", "how has X been covered", and to establish the factual ground before a release, pitch, briefing, or holding statement. Not for mapping WHO is in a space (competitor-discovery) or multi-stage requests (landscape-report via /landscape); see ROUTING.md. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Source Sweep
@@ -59,7 +60,7 @@ never a stop outside the landscape, are the core plugin's `rules/sources.md`, Wh
 
 **Saying a gap to the user**, once per run, in plain words with how to close it where the app
 can: ClinicalTrials.gov → "I couldn't search the trial registry directly, so trial lists may be
-incomplete. Adding the free Clinical Trials connector (Customize, then Connectors) fixes that.";
+incomplete. Adding the free Clinical Trials connector (Plugins, then Connectors) fixes that.";
 PubMed → the same with the free PubMed connector; BioCentury → "BioCentury isn't connected here, so
 there's no editorial view in this report." Never a tool, key, or setting name.
 
@@ -207,7 +208,7 @@ implication where there is one.
 What no available source establishes. Include unavailable connectors,
 date-range limits, and claims that only trace back to company messaging.
 An unavailable connector the app offers carries its fix in the same bullet, in the words of
-"Saying a gap to the user" above ("Adding the free PubMed connector (Customize, then
+"Saying a gap to the user" above ("Adding the free PubMed connector (Plugins, then
 Connectors) fixes that.").
 
 ## Sources consulted

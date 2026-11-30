@@ -18,8 +18,9 @@ where we stand before a readout.
    folder and the landscape, and asks them straight away. Nobody has to read and confirm them:
    they're all listed in the page, and you change them any time by saying so (*add a question: is
    Acme a credible partner?*, *drop the one about kidney cancer*). The first check is the
-   baseline: the first measurement, kept so later checks can be compared with it. That
-   comparison isn't made yet; each check is read on its own.
+   baseline: the first measurement, kept so later checks can be compared with it. Each
+   later check opens with what changed since the last one you approved: what is new, what is
+   still there, and what was not found this time. What you already decided is not asked again.
 2. **After that, Gameplan suggests the next check** when you ask what's due: a week before each
    big date, and about monthly otherwise.
 

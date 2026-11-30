@@ -1,6 +1,7 @@
 ---
 name: pulse-render
 description: 'Render an approved Narrative Pulse run into the report ("What Claude says about [client]", or "What AI engines say" when more than Claude was measured), a page with the five dimensions, the findings that matter, the next run date, an evidence appendix, and the two hand-off blocks (cited outlets for media-targeting, names for competitor-discovery). Use as Stage 4 of pulse-run after the one approval, or for "format the pulse for the client". Formatting only: no new analysis, never renders without that approval, and needs no second one. Cross-plugin requests route through core''s suite-router.'
+user-invocable: false
 ---
 
 # Pulse Render
@@ -56,12 +57,18 @@ overwritten.
   the card still has one line of meaning, which never states a count the appendix table doesn't show. The accuracy card counts what was
   wrong, out of date or unapproved, and never gives a number of correct statements or of statements
   checked: that total does not repeat between scorings. With nothing to count it says so in words
-  ("Nothing wrong, out of date or unapproved"). There are no trend arrows: runs are not
-  compared yet, so the card says "baseline" or "no comparison yet". No composite.
+  ("Nothing wrong, out of date or unapproved"). There are no trend arrows. The card's last line is
+  "baseline" on the first measurement; on a run read against an earlier one, that run's figure for the
+  same engine in the same words, with its date ("last time, 3 Nov 2026: named in 2 of 5"); otherwise
+  "no approved run to compare with". It never says rose, fell, better or worse. No composite.
+- Since last time, only on a run read against an earlier one (answer-score's Step 6): one line of
+  counts under the date of that run, "<n> new · <n> still there · <n> not found this time".
 - Three findings that matter, in answer-score's rank order and no other: **1 wrong, 2 unapproved
   claim repeated, 3 stale, 4 absent, 5 names, 6 outlets, 7 flags.** Take the top three that exist.
   Each carries the engine's quoted sentence, its words exact but without markdown marks such as
   `**`, and the folder line in plain words.
+  On a run read against an earlier one, new findings come first, in that order, then findings still
+  there; a finding still there says so beside its kind ("Out of date · still there since 3 Nov 2026").
 - Fix at the source: at most three items, each one or two sentences with no sub-items, drawn from answer-score's sources for findings the
   reviewer accepted, own pages first, then other sites, then what may correct itself; left out when
   there are none. Every accepted finding counts, including one an engine made in only one of its
@@ -98,6 +105,11 @@ overwritten.
   change, and never "no other instructions". With `account_context` client visible, add: "Claude's account already knows this client,
   so its being named is not independent evidence."
 - Not measured: Gemini and Google AI Overviews, by decision, in one line.
+- Since last time, only on a run read against an earlier one: the findings still there, one line
+  each with the decision the last review gave it; then those not found this time, one line each,
+  under the words "Not found this time. Each question was asked once, so any of these may come
+  back."; then any not asked this time, with why (the question was dropped, or the engine was not
+  measured).
 - Gaps: folder gaps that blocked verdicts.
 
 ## What travels onward (client appendix, plain English)

@@ -1,6 +1,7 @@
 ---
 name: setup
 description: Set the suite up for an agency by talking ("set us up", "set up Gameplan", "change our agency name", "our media list moved"). Asks once, in one message (your name, the agency name, and where the media list lives if there is one), writes the agency's org config into the gameplan root, and ends with what is set and the next step. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Setup
@@ -108,7 +109,7 @@ Short parts, plain words, no key or file names:
   its place"), each with how to add it in a few words ("put one in this project's folder and tell
   me its name"; with one name saved and no word of colleagues, "If colleagues approve work too,
   give me their names any time"), and always this line: "For complete trial and research coverage, add the free
-  Clinical Trials and PubMed connectors (Customize, then Connectors). Any news-monitoring or
+  Clinical Trials and PubMed connectors (Plugins, then Connectors). Any news-monitoring or
   journalist database service you already have connected there is used too."
 - **Before your first pitch list:** only when the media list cannot be read yet, and this is the only place the media list is spoken of after the reply. A pitch list
   is built from the agency's list, so say what it waits on, in the reporter list's own two sentences: "I don't know where your media list

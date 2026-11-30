@@ -1,6 +1,7 @@
 ---
 name: client-deliverable
 description: Render a finished analysis (the competitive landscape, a quarterly snapshot) into the standard client deliverable, a Word file in the same format every time, on the firm's template, then take its approval, one per version. Use as the final stage of a landscape run, or directly when the user says "format this for the client", "make the deliverable", "put this in our template". Formatting only. This skill adds no analysis and never alters verified content. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Client Deliverable (Formatter)

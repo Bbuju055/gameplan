@@ -1,6 +1,7 @@
 ---
 name: answer-score
 description: Score a Narrative Pulse run's recorded engine answers on five dimensions (presence, accuracy against the client folder's approved claims and pipeline, framing, share of voice, and citations), with the deterministic parts from the plugin's script and the judgment parts checked line by line against the folder. Use as Stage 2 of pulse-run, or directly for "score the [date] pulse answers for [client]". Produces scores.md and the findings list the review gate shows. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Answer Score
@@ -119,8 +120,29 @@ In this order, each with its evidence line:
    announced within 30 days before the run, whose cited pages don't carry the old fact, is marked
    "may correct itself". The report's Fix at the source section draws on this list.
 
-In a standing run, say once that whether a finding was also in the previous run is not tracked
-yet: runs are not compared.
+## Step 6 — Read against the last approved run (standing runs)
+
+Read the findings list in the last approved run's `scores.md` and the decisions in its `review.md`
+(pulse-run says which run that is). Then mark every finding of this run:
+
+- **new**: the last approved run did not have it.
+- **still there**: it did. A finding is the same finding when it is the same fact with the same
+  verdict, checked against the same line of the client folder; the same question for an absence;
+  the same name; the same outlet. The engine's wording and which engines said it may differ; the
+  line names the engines that said it this time. It carries the decision the last review gave it.
+
+Then list what the last run found and this one did not, each as **not found this time**, never
+"fixed", "resolved" or "improved": a standing run asks each question once, and the first
+measurement's noise figures show how far an engine's answers move by themselves. A finding whose
+question was not asked this time, or whose engine was not measured this time, is listed as "not
+asked this time", not as not found.
+
+The roll-ups give, beside each figure, the same figure from the last approved run, for the same
+engine and in the same words; an engine measured in only one of the two runs has nothing set
+beside it. A difference within the first measurement's noise is not called a rise or a fall: say
+"no change beyond the engine's own variation".
+
+With no approved run to read against, none of this is done, and the output says so once.
 
 ## Output
 
@@ -138,6 +160,7 @@ The rules every block follows (empty fields, when it is written, who reads it) a
 - share_of_voice_class: client <n> of <N> mentions | <competitor>: <n> of <N> …
 - citations: <N> in all: editorial n | wire n | untiered n | flagged n
 - findings: <n> (wrong n, unapproved n, stale n, absent n, names n, outlets n, flags n)
+- compared_with: <date of the last approved run, or "none"> | new n | still_there n | not_found n | not_asked n
 - gaps: <folder gaps that blocked a verdict, or "none">
 ```
 

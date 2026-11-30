@@ -1,6 +1,6 @@
 ---
 description: The agency's client to-do list, showing what is due today across every client of the agency, or for one client, each with one recommended step and a yes/no. Typed as /today; not for personal plans. The one command to remember.
-argument-hint: [client | --scheduled]
+argument-hint: "[client | --scheduled]"
 ---
 
 Run the suite router for: $ARGUMENTS

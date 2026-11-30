@@ -1,6 +1,7 @@
 ---
 name: landscape-report
 description: Orchestrate the full competitive-intelligence chain (client profile, competitor discovery, per-competitor source sweeps, catalyst timeline, scenario planning) into one landscape, a Word document with a bullet page one and the evidence after it, with two stops (the competitor check, then one approval). Use for /landscape, "competitive landscape", "landscape report", "full competitive picture", "the works on [client]", and as the second step when the core plugin's suite router sets a client up (/gameplan), or any request spanning more than one stage ("map the field and tell us what's coming and what we should prep"). Single-stage requests go to the stage skill instead; see ROUTING.md. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Landscape Report (Orchestrator)
@@ -168,7 +169,8 @@ Nothing essential lives only in the evidence; nothing that isn't essential is on
 - **Competitors:** the set as confirmed at Stop 1, each with its group in plain words (direct,
   adjacent, horizon) and why, in one line.
 - **Head-to-head** (as lines under Competitors where it matters): development stage, runway from
-  filings, IP position with the patent-coverage gap flagged; company-only claims marked as such.
+  filings, IP position with the patent-coverage gap flagged; company-only claims marked as such;
+  a figure or a mechanism the records carry as "reported by <outlet>" keeps those words.
 - **Timeline:** every event with when, who, what, its grade, and its basis.
 - **Scenarios:** about one page per event: each outcome, the client's messages (⚠ kept on any
   that rests on a claim not yet approved), and the holding statement.
@@ -183,6 +185,7 @@ Nothing essential lives only in the evidence; nothing that isn't essential is on
 
 - [ ] Every forward date carries its grade; no bare dates for ESTIMATED/SPECULATIVE events. This holds on page one too: an expected event named in a bullet there carries its grade beside its window
 - [ ] Every factual claim in the evidence traces to a research hand-off fact with an authority tier
+- [ ] No figure or mechanism the records carry as reported by an outlet is stated without those words
 - [ ] All ⚠ tags from the scenarios survived into the document, the approved copy included: an accepted claim keeps its mark
       (the client-folder contract)
 - [ ] The gaps list is non-empty (a run with zero gaps means gaps were dropped, not that none exist)
@@ -236,7 +239,7 @@ the folder.
 it is not live (unavailable, or reached only through web search: the core plugin's `rules/sources.md`, When a source is missing),
 stop before discovery and say so in plain words: what it means ("I can't
 reach the clinical trials registry, and the competitor list depends on it"), and the choice:
-retry, add the free Clinical Trials connector (Customize, then Connectors), or go ahead knowing
+retry, add the free Clinical Trials connector (Plugins, then Connectors), or go ahead knowing
 the list may miss companies. That choice is asked even when the user asked for a run with no
 stops: an earlier go-ahead does not cover a failure that did not exist yet. On go ahead, discovery runs
 under its own partial-run rule and is not asked again.

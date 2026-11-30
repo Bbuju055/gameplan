@@ -34,7 +34,7 @@ outcome is recorded).
 
 | id | Fires when | Suggest | Trigger key | Unattended |
 |---|---|---|---|---|
-| R2 | `/target` scores fewer than `thin_list_min` reporters in a segment | A media list for that segment's beat | list name and segment | no: asked only at the end of that `/target` run |
+| R2 | `/target` scores fewer than `thin_list_min` reporters in a segment | A media list for that segment's beat. However many segments are thin, it is one item: one line naming them and one question, "Build media lists for these?"; the answer may name only some of them | list name and segment | no: asked only at the end of that `/target` run |
 | R3 | The client is in Pulse scope, and either a FIRM or GUIDED event under `## Upcoming` starts within `pulse_lead_days` with no `pulse` row dated after the previous event (or none at all), or no FIRM or GUIDED event is ahead and the latest `pulse` row is older than `pulse_standing_days` | A Pulse run before the event, or the monthly standing run | the calendar id, or the latest pulse date | yes |
 | R4 | An agency deadline falls within `deadline_lead_days` with no matching log row | Holding language or messaging → wargame that event, or, when a wargame already serves it, draft what the deadline needs from that wargame's holding language; anything else → draft it in conversation from the client folder (voice, approved claims) for the lead to approve | calendar id and the deadline's "what" | yes |
 | R5 | An agency deadline has passed with no matching log row | Ask whether it went out. Yes → the router appends the activity-log row as `entered-by`. No → it stays a missed deadline and a `no` row stops the question | calendar id and the deadline's "what" | yes |

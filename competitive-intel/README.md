@@ -68,6 +68,8 @@ In the Claude app, the [getting-started guide](../core/GUIDE.md) says how.
 
 ## Changelog
 
+- **1.3.0**: a figure only an article gives is written as reported by it; a timeline looks 18 months
+  ahead.
 - **1.2.0**: a wargame or a timeline run by itself is a Word file and a few lines in chat; the
   landscape's approval gives three lines from page one and a count of what it saves; the field's
   definition decides the first tier and no drug in the client's disease is dropped; an accepted

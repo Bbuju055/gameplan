@@ -1,6 +1,7 @@
 ---
 name: brief-render
 description: Render an approved daily brief into the standard Word deliverable, in the same format every time. Use as Stage 4 of brief-run after the brief's approval, or directly when the user says "make the Word file" for an already-approved brief. Formatting only. This skill adds no analysis, never alters approved content, and refuses to run on an unapproved draft. Cross-plugin requests route through core's suite-router.
+user-invocable: false
 ---
 
 # Brief Render (Formatter)
@@ -38,6 +39,9 @@ fills the footer and `brand.*` supplies the fonts and colors the spec names.
 - Method note (last section, small type): sources run, gaps named, story counts, "prepared with
   AI assistance, reviewed and approved by <name>". The gaps survive formatting — a silent gap
   is the failure this line exists to prevent.
+- No "also seen" story is in the file, and none is a category of its own: that list is the reviewer's
+  (story-curate). The story count is the stories in the categories, the same number the decisions log
+  gives as included; with none, each category says so in its own line and the count reads 0 included.
 - Footer every page: the agency's saved confidential footer from the org config; no footer while
   none is saved (never say a footer is missing: there is simply none).
 - Fonts and colors per the spec, from the org config's brand section (heading and body fonts,
