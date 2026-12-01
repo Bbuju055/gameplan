@@ -8,6 +8,13 @@ on one go-ahead.
 
 **New here? Start with the [getting-started guide](core/GUIDE.md).**
 
+![What AI engines say about a client, scored five ways](docs/ai-engines-page.png)
+
+![The findings that matter, and what to fix at the source](docs/ai-engines-findings.png)
+
+*An example for a client that does not exist: the company, the agency and the engine answers on
+this page are made up.*
+
 ## One loop
 
 1. **Take on the client.** A client folder built from public sources, with what only the firm knows (all optional).
@@ -70,6 +77,12 @@ hold the firm's work. Claude Code adds what the app can't hold:
 
 Client folders, the firm's filled settings and finished deliverables stay in the firm's own
 folder and are never part of this repository.
+
+## How it is checked
+
+Gameplan has more than 700 automated tests, run before every release, and about 200 scenario
+cases in which a full session on a made-up client is graded by a model against the rules it must
+follow. Both are kept in a private repository.
 
 ## Known limits in 1.3.0
 
